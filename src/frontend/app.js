@@ -69,10 +69,14 @@ function pintarResultado(e) {
         <figcaption>Grad-CAM: en rojo, las zonas que más pesan en la decisión</figcaption></figure>
     </div>
     <p><small>Modelo ${escapar(e.modelo_version)} · ${e.tiempo_ms} ms</small></p>
+    ${e.revisado
+      ? `<p class="revision"><strong>Revisión:</strong> hallazgo ${e.hallazgo_confirmado ? "confirmado" : "descartado"}${e.comentario ? ` · ${escapar(e.comentario)}` : ""}</p>`
+      : ""}
     <div class="acciones">
       <a class="boton secundario" href="/api/estudios/${e.id}/informe" download>Descargar preinforme PDF</a>
+      ${e.revisado ? "" : `
       <button type="button" onclick="revisar('${e.id}', true)">Confirmar hallazgo</button>
-      <button type="button" class="secundario" onclick="revisar('${e.id}', false)">Descartar hallazgo</button>
+      <button type="button" class="secundario" onclick="revisar('${e.id}', false)">Descartar hallazgo</button>`}
     </div>`;
 }
 
@@ -129,7 +133,7 @@ async function revisar(id, confirmado) {
       body: JSON.stringify({ hallazgo_confirmado: confirmado, comentario }),
     });
     mostrarMensaje("");
-    await refrescar();
+    await Promise.all([refrescar(), verEstudio(id)]);
   } catch (e) {
     mostrarMensaje(e.message);
   }

@@ -9,6 +9,7 @@ from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
 
 COLORES = {"CRITICO": colors.HexColor("#C62828"), "URGENTE": colors.HexColor("#EF8F00"), "NORMAL": colors.HexColor("#2E7D32")}
+ETIQUETA = {"CRITICO": "CRÍTICO", "URGENTE": "URGENTE", "NORMAL": "NORMAL"}
 AVISO = (
     "Preinforme generado automáticamente como apoyo al triaje. NO es un diagnóstico: "
     "la decisión clínica corresponde siempre al facultativo."
@@ -43,7 +44,7 @@ def generar_preinforme(estudio: dict, media_dir: Path) -> bytes:
     c.roundRect(x0, y - 0.3 * cm, 5 * cm, 1 * cm, 6, fill=1, stroke=0)
     c.setFillColor(colors.white)
     c.setFont("Helvetica-Bold", 13)
-    c.drawCentredString(x0 + 2.5 * cm, y, estudio["prioridad"])
+    c.drawCentredString(x0 + 2.5 * cm, y, ETIQUETA[estudio["prioridad"]])
     c.setFillColor(colors.black)
     c.setFont("Helvetica", 11)
     c.drawString(x0 + 5.6 * cm, y, f"Probabilidad de neumonía: {estudio['prob_neumonia'] * 100:.1f} %")
@@ -57,7 +58,7 @@ def generar_preinforme(estudio: dict, media_dir: Path) -> bytes:
         c.setFont("Helvetica-Bold", 10)
         c.drawString(xi, y, titulo)
         if ruta.exists():
-            c.drawImage(str(ruta), xi, y - lado - 0.3 * cm, width=lado, height=lado, preserveAspectRatio=True)
+            c.drawImage(str(ruta), xi, y - lado - 0.3 * cm, width=lado, height=lado, preserveAspectRatio=True, anchor="n")
     y -= lado + 1.2 * cm
 
     # Revisión médica

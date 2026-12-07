@@ -58,6 +58,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .imagenes figure { margin: 0; }
 .imagenes img { width: 100%; border-radius: 8px; background: #000; }
 .imagenes figcaption { font-size: .8rem; color: var(--suave); }
+.revision { background: #eef6ee; border-radius: 8px; padding: .5rem .8rem; }
 .acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 
 .cola-cabecera { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }

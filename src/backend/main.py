@@ -25,7 +25,7 @@ from .imaging import guardar_original, guardar_superposicion
 from .inference import cargar_predictor
 from .preprocessing import ImagenInvalida, cargar_imagen, es_dicom
 from .report import generar_preinforme
-from .triage import clasificar
+from .triage import DESCRIPCION, clasificar
 
 FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
 PACIENTE_REF_VALIDA = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
@@ -155,7 +155,8 @@ def create_app(settings: Optional[Settings] = None, predictor=None) -> FastAPI:
 
     @app.get("/api/estudios/{estudio_id}")
     def obtener_estudio(estudio_id: str):
-        return _estudio_o_404(estudio_id)
+        estudio = _estudio_o_404(estudio_id)
+        return {**estudio, "descripcion": DESCRIPCION[estudio["prioridad"]]}
 
     @app.put("/api/estudios/{estudio_id}/revision")
     def revisar_estudio(estudio_id: str, revision: Revision):
