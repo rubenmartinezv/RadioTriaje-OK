@@ -1,6 +1,6 @@
 digraph G {
   graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.6, pad=0.3, bgcolor="white", label="RadioTriaje-AI · Arquitectura final (v1.0.0)", labelloc=t, fontsize=18];
-  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3fa", color="#1f5fa8"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#EEF7F3", color="#13866F"];
   edge [fontname="Helvetica", fontsize=9, color="#555555"];
 
   usuario [label="Médico de Urgencias /\nRadiólogo", shape=oval, fillcolor="#fff4e0", color="#b36200"];
@@ -9,7 +9,7 @@ digraph G {
     web [label="Interfaz web\nHTML · CSS · JavaScript\n(subida, resultado, lista de trabajo, KPIs)"];
   }
   subgraph cluster_back { label="Backend · FastAPI (Python)"; style="rounded,dashed"; color="#999999";
-    api [label="API REST\nmain.py\n(validación, rutas, logs)", fillcolor="#dbe7f7"];
+    api [label="API REST\nmain.py\n(validación, rutas, logs)", fillcolor="#D5EEE5"];
     pre [label="Preprocesado\npreprocessing.py\nPNG/JPG/DICOM → 224×224"];
     inf [label="Servicio ML\ninference.py\nDenseNet-121 + Grad-CAM", fillcolor="#e3f2e5", color="#2e7d32"];
     tri [label="Triaje\ntriage.py\nsemáforo por umbrales"];

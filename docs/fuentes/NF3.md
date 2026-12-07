@@ -13,6 +13,8 @@
 
 # 1. Estado actual del producto
 
+En resumen, la aplicación ya funciona en local de principio a fin: subes una radiografía, el modelo la analiza, le pone su color de semáforo y se queda en la lista de trabajo. Esto es lo que hay:
+
 **Lo que está terminado y funciona**
 
 - Subir radiografías PNG, JPG o DICOM, con comprobaciones (que sea una imagen de verdad, que no pese demasiado y que no sea diminuta).
@@ -74,11 +76,13 @@ Después se abre **http://localhost:8000** para la aplicación o **http://localh
 | `RT_MAX_UPLOAD_MB` | `20` | Tamaño máximo de subida |
 | `RT_UMBRAL_CRITICO` / `RT_UMBRAL_URGENTE` | `0.80` / `0.50` | Umbrales del semáforo |
 
-**Orden de arranque:** solo hay un programa que arrancar. Al iniciarse crea la carpeta `storage/` y la base de datos si no están, carga el modelo y sirve la API y la web en el mismo puerto. Si no encuentra el modelo arranca igual, pero `/api/health` dice `modelo_cargado: false` y al analizar devuelve un error 503.
+**Orden de arranque:** aquí no hay que arrancar varias cosas, es un solo programa. Cuando arranca, crea la carpeta `storage/` y la base de datos si no existen, carga el modelo y pone la API y la web en el mismo puerto. Si no encuentra el modelo arranca igualmente, pero `/api/health` dice `modelo_cargado: false` y al intentar analizar da un error 503.
 
-**Volver a entrenar el modelo (opcional):** se abre `src/training/RadioTriaje_Entrenamiento_Colab.ipynb` en Google Colab con GPU T4 y se le da a *Ejecutar todas*. Al acabar se descomprime `radiotriaje_entrega.zip` en la carpeta del repositorio.
+**Volver a entrenar el modelo (opcional):** yo lo hice en Google Colab porque en mi portátil tardaría horas. Se abre `src/training/RadioTriaje_Entrenamiento_Colab.ipynb` con la GPU T4 activada y se le da a *Ejecutar todas*. Tarda unos 11 minutos. Al acabar se descarga `radiotriaje_entrega.zip` y se descomprime en la carpeta del repositorio.
 
 # 3. Evidencias funcionales
+
+Estas capturas las hice en mi Mac con la aplicación funcionando y el modelo entrenado. La primera radiografía es una neumonía y sale en rojo; en la lista se ven también las normales en verde y la revisión del médico.
 
 {{ captura("web_resultado.png", "Frontend: análisis de una radiografía con semáforo, probabilidad y Grad-CAM") }}
 
@@ -103,7 +107,7 @@ Después se abre **http://localhost:8000** para la aplicación o **http://localh
 
 ![Arquitectura implementada](../diagramas/arquitectura.png)
 
-Lo que he hecho **es lo mismo que diseñé en NF2**: una web sencilla, la API en FastAPI separada en módulos, el modelo DenseNet-121 con Grad-CAM, SQLite con una carpeta para las imágenes y el entrenamiento aparte en Colab. Al programarlo concreté algunas cosas:
+Lo que he programado **es lo mismo que diseñé en la NF2**: una web sencilla, la API en FastAPI separada por módulos, el modelo DenseNet-121 con Grad-CAM, SQLite con una carpeta para las imágenes y el entrenamiento aparte en Colab. Al ponerme a programarlo tuve que decidir algunas cosas más:
 
 - La app se crea con una función `create_app(settings, predictor)`. Así en los tests le puedo pasar un modelo "falso" y no hace falta el real.
 - El modelo se ejecuta en un hilo aparte, así la API no se queda bloqueada mientras analiza, y con un candado para que no le lleguen dos imágenes a la vez.
@@ -111,6 +115,8 @@ Lo que he hecho **es lo mismo que diseñé en NF2**: una web sencilla, la API en
 - Las imágenes se guardan con un nombre aleatorio, no con el que tenía el archivo.
 
 # 5. Índice de código (estructura real)
+
+Así está organizado el repositorio de verdad:
 
 ```text
 {{ arbol }}
@@ -142,7 +148,7 @@ Lo que he hecho **es lo mismo que diseñé en NF2**: una web sencilla, la API en
 
 **Tests (`tests/`)**: prueban el semáforo, la carga de imágenes (también DICOM), la base de datos, el PDF, la API entera con un modelo falso y el modelo real con pesos aleatorios.
 
-**La parte más importante: el Grad-CAM** (`inference.py`)
+**La parte que más me costó entender: el Grad-CAM** (`inference.py`). Lo que hace es mirar la última capa de la red, ver qué canales empujan más hacia "neumonía" y con eso pintar el mapa de calor:
 
 ```python
 activaciones = F.relu(self.modelo.features(x))      # 1×1024×7×7
@@ -167,6 +173,8 @@ cam = F.relu((pesos * activaciones).sum(dim=1, keepdim=True))
 | Datos y artefactos | Dataset CC BY 4.0, descargado por el script (no se sube: 1,2 GB). El modelo (≈28 MB) va adjunto a la release del tag en GitHub (supera el tamaño cómodo para git). Las 8 imágenes de ejemplo están versionadas en `data/samples/` |
 
 # 8. Limitaciones actuales
+
+Prefiero dejar claro lo que todavía no está bien:
 
 - **Solo detecta neumonía.** Neumotórax y derrame, que estaban en NF1, se han quedado fuera.
 - **Los datos son de niños de un solo hospital.** No sé cómo funcionaría con adultos o con otras máquinas.

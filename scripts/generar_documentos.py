@@ -31,29 +31,29 @@ DOCUMENTOS = {
 
 CSS = """
 @page { size: A4; margin: 2cm 2cm 2.2cm 2cm; }
-body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2733; }
-h1 { color: #12355b; font-size: 17pt; border-bottom: 2px solid #1f5fa8; padding-bottom: 4px; margin-top: 22px; break-after: avoid; }
-h2 { color: #1f5fa8; font-size: 13pt; break-after: avoid; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1E2B28; }
+h1 { color: #0B4F43; font-size: 17pt; border-bottom: 2px solid #13866F; padding-bottom: 4px; margin-top: 22px; break-after: avoid; }
+h2 { color: #13866F; font-size: 13pt; break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9.5pt; break-inside: auto; }
 tr { break-inside: avoid; }
-th { background: #12355b; color: white; text-align: left; padding: 5px 7px; }
-td { border-bottom: 1px solid #d5dce5; padding: 4px 7px; vertical-align: top; }
-tr:nth-child(even) td { background: #f5f8fc; }
-code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #eef2f7; padding: 1px 3px; border-radius: 3px; }
-pre { background: #0f1e30; color: #e6edf5; padding: 10px 12px; border-radius: 6px; font-size: 8.5pt; line-height: 1.35; break-inside: avoid; white-space: pre-wrap; }
+th { background: #0B4F43; color: white; text-align: left; padding: 5px 7px; }
+td { border-bottom: 1px solid #CFE3DB; padding: 4px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #EEF7F3; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #E4F2EC; padding: 1px 3px; border-radius: 3px; }
+pre { background: #0E2A24; color: #e6edf5; padding: 10px 12px; border-radius: 6px; font-size: 8.5pt; line-height: 1.35; break-inside: avoid; white-space: pre-wrap; }
 pre code { background: none; color: inherit; padding: 0; }
 img { max-width: 100%; }
 p > img { display: block; margin: 8px auto; max-height: 13cm; }
 blockquote { border-left: 4px solid #ef8f00; background: #fff7ea; margin: 10px 0; padding: 6px 12px; }
 figure { margin: 10px 0; text-align: center; break-inside: avoid; }
-figure img { max-height: 11cm; border: 1px solid #d5dce5; border-radius: 4px; }
-figcaption { font-size: 9pt; color: #5b6675; margin-top: 3px; }
+figure img { max-height: 11cm; border: 1px solid #CFE3DB; border-radius: 4px; }
+figcaption { font-size: 9pt; color: #55665F; margin-top: 3px; }
 .dos { display: flex; gap: 12px; } .dos figure { flex: 1; }
 .pendiente { border: 2px dashed #ef8f00; background: #fff7ea; padding: 26px; text-align: center; color: #8a5a00; border-radius: 6px; margin: 10px 0; }
 .portada { height: 24cm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
 .portada h1 { font-size: 34pt; border: none; margin: 10px 0; }
-.portada .modulo { color: #5b6675; font-size: 11pt; }
-.portada .lema { font-size: 18pt; color: #1f5fa8; margin: 0 0 14px; }
+.portada .modulo { color: #55665F; font-size: 11pt; }
+.portada .lema { font-size: 18pt; color: #13866F; margin: 0 0 14px; }
 .datos-portada { width: 75%; margin: 30px auto 0; font-size: 11pt; }
 .datos-portada td:first-child { font-weight: bold; width: 35%; }
 """

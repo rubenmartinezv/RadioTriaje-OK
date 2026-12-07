@@ -2,8 +2,8 @@ digraph ER {
   graph [rankdir=LR, fontname="Helvetica", pad=0.3, label="Modelo de datos (SQLite)", labelloc=t, fontsize=16];
   node [shape=plaintext, fontname="Helvetica", fontsize=10];
   estudios [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#1f5fa8">
-   <TR><TD BGCOLOR="#1f5fa8" COLSPAN="2"><FONT COLOR="white"><B>ESTUDIOS</B></FONT></TD></TR>
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#13866F">
+   <TR><TD BGCOLOR="#13866F" COLSPAN="2"><FONT COLOR="white"><B>ESTUDIOS</B></FONT></TD></TR>
    <TR><TD ALIGN="LEFT"><B>PK id</B></TD><TD ALIGN="LEFT">TEXT (uuid 12)</TD></TR>
    <TR><TD ALIGN="LEFT">paciente_ref</TD><TD ALIGN="LEFT">TEXT (seudónimo)</TD></TR>
    <TR><TD ALIGN="LEFT">fichero_nombre</TD><TD ALIGN="LEFT">TEXT</TD></TR>
@@ -16,10 +16,10 @@ digraph ER {
    <TR><TD ALIGN="LEFT">tiempo_ms</TD><TD ALIGN="LEFT">REAL</TD></TR>
    <TR><TD ALIGN="LEFT">imagen_path</TD><TD ALIGN="LEFT">TEXT</TD></TR>
    <TR><TD ALIGN="LEFT">heatmap_path</TD><TD ALIGN="LEFT">TEXT</TD></TR>
-   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">revisado</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">INTEGER 0/1</TD></TR>
-   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">hallazgo_confirmado</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">INTEGER 0/1 · NULL</TD></TR>
-   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">comentario</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">TEXT</TD></TR>
-   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">fecha_revision</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">revisado</TD><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">INTEGER 0/1</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">hallazgo_confirmado</TD><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">INTEGER 0/1 · NULL</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">comentario</TD><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">fecha_revision</TD><TD ALIGN="LEFT" BGCOLOR="#EEF7F3">TEXT</TD></TR>
   </TABLE>>];
   modelo [label=<
   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2e7d32">
