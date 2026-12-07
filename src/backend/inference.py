@@ -66,7 +66,9 @@ class TorchPredictor:
     def predecir(self, gris: np.ndarray) -> Prediccion:
         torch = self._torch
         F = torch.nn.functional
-        x = torch.from_numpy(preparar_para_modelo(gris)).unsqueeze(0)
+        # Se evita torch.from_numpy: algunas combinaciones de PyTorch y NumPy (p. ej. Mac Intel) no son compatibles
+        entrada = preparar_para_modelo(gris)
+        x = torch.frombuffer(bytearray(entrada.tobytes()), dtype=torch.float32).reshape(1, *entrada.shape)
         x.requires_grad_(True)  # para poder calcular gradientes hasta las activaciones
 
         with self._lock, torch.enable_grad():
@@ -85,7 +87,8 @@ class TorchPredictor:
             cam = cam[0, 0].detach()
             cam = cam / (cam.max() + 1e-8)
 
-        return Prediccion(prob_neumonia=float(prob), heatmap=cam.numpy(), modelo_version=self.version)
+        heatmap = np.asarray(cam.tolist(), dtype=np.float32)
+        return Prediccion(prob_neumonia=float(prob), heatmap=heatmap, modelo_version=self.version)
 
 
 def cargar_predictor(ruta_modelo: Path):

@@ -4,6 +4,8 @@ uvicorn[standard]>=0.29
 python-multipart>=0.0.9
 pydantic>=2.6
 numpy>=1.26
+# En Mac Intel el último PyTorch disponible (2.2) necesita NumPy 1.x
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"
 pillow>=10.0
 pydicom>=2.4
 reportlab>=4.0
