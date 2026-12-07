@@ -1,20 +1,20 @@
 :root {
-  --fondo: #f4f6f9;
+  --fondo: #F3F8F6;
   --tarjeta: #ffffff;
-  --texto: #1d2733;
-  --suave: #5b6675;
-  --azul: #1f5fa8;
+  --texto: #1E2B28;
+  --suave: #55665F;
+  --azul: #13866F;
   --critico: #c62828;
   --urgente: #b36200;
   --normal: #2e7d32;
-  --borde: #dde3ea;
+  --borde: #D6E6DF;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  padding: 1rem 2rem; background: #12355b; color: #fff; }
+  padding: 1rem 2rem; background: #0B4F43; color: #fff; }
 .cabecera h1 { margin: 0; font-size: 1.6rem; }
 .subtitulo { margin: .2rem 0 0; opacity: .85; font-size: .9rem; }
 .estado { padding: .4rem .8rem; border-radius: 999px; background: rgba(255,255,255,.15); font-size: .85rem; }
@@ -42,7 +42,7 @@ small { color: var(--suave); }
 a.boton { text-decoration: none; display: inline-block; }
 button, a.boton { cursor: pointer; border: 0; border-radius: 8px; padding: .6rem 1rem; font: inherit; font-weight: 600; background: var(--azul); color: #fff; }
 button:disabled { opacity: .6; cursor: wait; }
-button.secundario, a.boton.secundario { background: #e8eef6; color: var(--azul); }
+button.secundario, a.boton.secundario { background: #E2F0EA; color: #0B4F43; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
 
 .mensaje { margin-top: .8rem; padding: .6rem .8rem; border-radius: 8px; background: #fdecea; color: #8a1c1c; }
