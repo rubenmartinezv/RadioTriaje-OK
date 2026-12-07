@@ -5,8 +5,21 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PYTHON="${PYTHON:-python3}"
+# PyTorch necesita Python 3.10-3.13: buscamos una versión compatible
+if [ -z "${PYTHON:-}" ]; then
+  for candidato in python3.12 python3.11 python3.13 python3.10 python3; do
+    if command -v "$candidato" >/dev/null 2>&1; then PYTHON="$candidato"; break; fi
+  done
+fi
+VERSION=$("$PYTHON" -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')
+case "$VERSION" in
+  3.10|3.11|3.12|3.13) ;;
+  *) echo "✖ Tienes Python $VERSION y PyTorch necesita Python 3.10-3.13."
+     echo "  Instala Python 3.12 desde https://www.python.org/downloads/ y vuelve a ejecutar."
+     exit 1 ;;
+esac
 if [ ! -d .venv ]; then
+  echo "▶ Usando $PYTHON (Python $VERSION)"
   echo "▶ Creando entorno virtual (.venv)…"
   "$PYTHON" -m venv .venv
 fi

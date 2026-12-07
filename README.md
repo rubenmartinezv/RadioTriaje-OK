@@ -51,7 +51,7 @@ Diagrama completo: [`docs/diagramas/arquitectura_final.png`](docs/diagramas/arqu
 
 ## Cómo ejecutar
 
-Requisitos: **Python 3.10+** (macOS, Linux o Windows con WSL) y el modelo entrenado en `models/` (ver *Obtener el modelo*).
+Requisitos: **Python 3.10 a 3.13** (PyTorch aún no funciona con 3.14), en macOS, Linux o Windows con WSL, y el modelo entrenado en `models/` (ver *Obtener el modelo*).
 
 ```bash
 git clone https://github.com/rubenmartinezv/RadioTriaje-OK.git
