@@ -8,14 +8,28 @@ RadioTriaje-AI analiza una radiografía de tórax (PNG, JPG o DICOM), estima la 
 
 ## Integrantes
 
+Grupo 8: Jaime Blanco Carrasco, Miguel Carlos Martín González, Rubén Martínez Vizcaino y Alejandro Quesada Martínez.
+
 | Integrante | Aportación |
 |---|---|
-| Miguel Carlos Martín González | NF1: propuesta, viabilidad y selección inicial de datos |
-| Rubén Martínez Vizcaino | NF2–NF4: diseño técnico, implementación, automatización, documentación y presentación |
+| Miguel Carlos Martín González | NF1: idea, viabilidad y repositorio inicial |
+| Jaime Blanco Carrasco | Se encargó inicialmente de la NF2; no hay trabajo suyo en el repositorio |
+| Alejandro Quesada Martínez | Sin aportación |
+| Rubén Martínez Vizcaino | NF2, NF3 y NF4: diseño técnico, datos, modelo, aplicación, automatización, documentación y presentación |
 
-Docente: José Miguel Ruiz Guevara · Curso de Especialización en IA y Big Data · Grupo 8
+Docente: José Miguel Ruiz Guevara · Curso de Especialización en IA y Big Data
 
-> Este repositorio continúa el original del grupo ([tetecohete11/RadioTriaje-AI](https://github.com/tetecohete11/RadioTriaje-AI)), del que se ha importado la entrega de NF1.
+### Cómo ha ido el trabajo en equipo
+
+Partimos de la base que preparó Miguel Carlos en la NF1 ([tetecohete11/RadioTriaje-AI](https://github.com/tetecohete11/RadioTriaje-AI)), que he importado a este repositorio. Después, Miguel Carlos y Alejandro dejaron de responder, aunque intenté contactar con ellos, incluso por teléfono.
+
+Jaime al principio no dio señales, pero luego apareció, hablamos y se encargó de la siguiente fase. Parecía que todo iba bien, hasta que también dejó de contestarme. Al acercarse la fecha de entrega fui a revisar el repositorio en el que supuestamente había continuado y vi que no estaba el trabajo. A falta de pocos días no había nada hecho, así que tuve que continuar el proyecto yo solo desde la NF2.
+
+Por eso el alcance se recortó a una sola patología (neumonía), para poder terminar un producto completo y que funcione. Espero que se tenga en cuenta esta situación en la evaluación.
+
+### Ayudas utilizadas
+
+Me he apoyado en la teoría de las asignaturas de Sistemas de Big Data y Big Data Aplicado, y de las asignaturas de la primera evaluación: Modelos de Inteligencia Artificial, Programación de Inteligencia Artificial y Sistemas de Aprendizaje Automático. También he usado asistentes de IA (Claude) como ayuda para generar buena parte del código y de la documentación a partir de mis indicaciones. Todo lo he revisado, probado y entiendo cómo funciona.
 
 ## Arquitectura (resumen)
 
