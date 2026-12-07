@@ -8,6 +8,7 @@ import re
 import time
 import uuid
 from contextlib import asynccontextmanager
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Optional
 
@@ -44,7 +45,10 @@ def _configurar_logs(settings: Settings) -> None:
     formato = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     consola = logging.StreamHandler()
     consola.setFormatter(formato)
+    fichero = RotatingFileHandler(settings.log_dir / "app.log", maxBytes=1_000_000, backupCount=3)
+    fichero.setFormatter(formato)
     raiz.addHandler(consola)
+    raiz.addHandler(fichero)
 
 
 def create_app(settings: Optional[Settings] = None, predictor=None) -> FastAPI:
@@ -169,6 +173,10 @@ def create_app(settings: Optional[Settings] = None, predictor=None) -> FastAPI:
             media_type="application/pdf",
             headers={"Content-Disposition": f'attachment; filename="preinforme_{estudio_id}.pdf"'},
         )
+
+    @app.get("/api/estadisticas")
+    def estadisticas():
+        return db.estadisticas(umbral_positivo=settings.umbral_urgente)
 
     app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

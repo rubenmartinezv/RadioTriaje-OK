@@ -1,0 +1,14 @@
+services:
+  radiotriaje:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env.example
+    environment:
+      RT_STORAGE_DIR: /app/storage
+    volumes:
+      - radiotriaje_datos:/app/storage   # la base de datos y las imágenes persisten
+    restart: unless-stopped
+
+volumes:
+  radiotriaje_datos:

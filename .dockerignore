@@ -1,0 +1,8 @@
+.venv
+storage
+.git
+docs
+data
+tests
+__pycache__
+*.zip

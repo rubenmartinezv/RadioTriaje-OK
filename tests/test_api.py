@@ -37,6 +37,7 @@ def test_flujo_completo(cliente, radiografia_png):
 
     pdf = cliente.get(f"/api/estudios/{estudio['id']}/informe")
     assert pdf.headers["content-type"] == "application/pdf"
+    assert cliente.get("/api/estadisticas").json()["total_estudios"] == 1
     assert cliente.get("/").status_code == 200
 
 

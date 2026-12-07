@@ -1,0 +1,48 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.6, pad=0.3, bgcolor="white", label="RadioTriaje-AI · Arquitectura final (v1.0.0)", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3fa", color="#1f5fa8"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  usuario [label="Médico de Urgencias /\nRadiólogo", shape=oval, fillcolor="#fff4e0", color="#b36200"];
+
+  subgraph cluster_front { label="Capa de presentación"; style="rounded,dashed"; color="#999999";
+    web [label="Interfaz web\nHTML · CSS · JavaScript\n(subida, resultado, lista de trabajo, KPIs)"];
+  }
+  subgraph cluster_back { label="Backend · FastAPI (Python)"; style="rounded,dashed"; color="#999999";
+    api [label="API REST\nmain.py\n(validación, rutas, logs)", fillcolor="#dbe7f7"];
+    pre [label="Preprocesado\npreprocessing.py\nPNG/JPG/DICOM → 224×224"];
+    inf [label="Servicio ML\ninference.py\nDenseNet-121 + Grad-CAM", fillcolor="#e3f2e5", color="#2e7d32"];
+    tri [label="Triaje\ntriage.py\nsemáforo por umbrales"];
+    rep [label="Informes\nreport.py\npreinforme PDF"];
+  }
+  subgraph cluster_data { label="Persistencia"; style="rounded,dashed"; color="#999999";
+    db [label="SQLite\nestudios + revisiones", shape=cylinder, fillcolor="#f3eefa", color="#6a3fa0"];
+    fs [label="Almacén de imágenes\nstorage/media\n+ logs", shape=folder, fillcolor="#f3eefa", color="#6a3fa0"];
+  }
+  subgraph cluster_train { label="Pipeline de entrenamiento (offline, Google Colab GPU)"; style="rounded,dashed"; color="#999999";
+    ds [label="Dataset Kaggle\nChest X-Ray Pneumonia\n(CC BY 4.0)", shape=cylinder, fillcolor="#fff4e0", color="#b36200"];
+    tr [label="train.py\ntransfer learning\n+ evaluación"];
+    mdl [label="models/\nradiotriaje_densenet121.pt\n(versión + métricas)", shape=note, fillcolor="#e3f2e5", color="#2e7d32"];
+  }
+
+  usuario -> web [label="navegador"];
+  web -> api [label="HTTP / JSON\nmultipart"];
+  api -> pre -> inf -> tri;
+  api -> rep;
+  api -> db [label="SQL"];
+  api -> fs;
+  rep -> fs [style=dashed];
+  ds -> tr -> mdl;
+  mdl -> inf [label="carga al arrancar", style=dashed, color="#2e7d32"];
+
+  subgraph cluster_ops { label="Automatización y despliegue"; style="rounded,dashed"; color="#999999";
+    run [label="./run.sh · Makefile\narranque con 1 comando", fillcolor="#fdf2f2", color="#c62828"];
+    dock [label="Docker / Compose\ncontenedor + volumen\n+ healthcheck", fillcolor="#fdf2f2", color="#c62828"];
+    ci [label="GitHub Actions\ntests en cada push", fillcolor="#fdf2f2", color="#c62828"];
+    mon [label="Monitorización\nlogs + /api/estadisticas\n(latencia, concordancia)", fillcolor="#fdf2f2", color="#c62828"];
+  }
+  run -> api [style=dotted, label="arranca"];
+  dock -> api [style=dotted];
+  ci -> pre [style=dotted, label="pytest"];
+  api -> mon [style=dotted];
+}

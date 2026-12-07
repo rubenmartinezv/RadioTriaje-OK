@@ -57,7 +57,6 @@ data/*
 
 # ---- Añadido en NF3/NF4 ----
 # El modelo entrenado (≈28 MB) se publica como adjunto en GitHub Releases
-
 # Radiografías de ejemplo para la demo (dataset CC BY 4.0)
 !data/samples/
 !data/samples/*

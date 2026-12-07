@@ -47,25 +47,29 @@ Navegador (HTML/CSS/JS) ──HTTP──► FastAPI (src/backend/main.py)
 Entrenamiento offline: src/training (Google Colab, GPU) ──► models/radiotriaje_densenet121.pt
 ```
 
-Diagrama completo: [`docs/diagramas/arquitectura.png`](docs/diagramas/arquitectura.png)
+Diagrama completo: [`docs/diagramas/arquitectura_final.png`](docs/diagramas/arquitectura_final.png)
 
 ## Cómo ejecutar
 
-Requisitos: **Python 3.10+** y el modelo entrenado en `models/` (ver *Obtener el modelo*).
+Requisitos: **Python 3.10+** (macOS, Linux o Windows con WSL) y el modelo entrenado en `models/` (ver *Obtener el modelo*).
 
 ```bash
 git clone https://github.com/rubenmartinezv/RadioTriaje-OK.git
 cd RadioTriaje-OK
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r environment/requirements-dev.txt
-python -m pytest                       # tests
-uvicorn src.backend.main:app --port 8000
+./run.sh            # un solo comando: crea el entorno, instala dependencias y arranca
 ```
 
-Abre **http://localhost:8000**. La API documentada está en **http://localhost:8000/docs**.
+Abre **http://localhost:8000**. La documentación interactiva de la API está en **http://localhost:8000/docs**.
 
-Variables de entorno: ver [`.env.example`](.env.example) (sin secretos).
+Otras opciones:
+
+| Comando | Qué hace |
+|---|---|
+| `./run.sh test` | Ejecuta los tests automáticos |
+| `make run` / `make test` | Igual que lo anterior con Make |
+| `docker compose up --build` | Arranca en un contenedor (requiere Docker) |
+
+Variables de entorno (ver [`.env.example`](.env.example), sin secretos): ruta del modelo, carpeta de datos, tamaño máximo de subida y umbrales del semáforo.
 
 ### Obtener el modelo
 
@@ -75,7 +79,7 @@ Para volver a entrenarlo: abre `src/training/RadioTriaje_Entrenamiento_Colab.ipy
 
 ## Tecnologías
 
-Python · FastAPI · PyTorch/torchvision (DenseNet-121, transfer learning) · Grad-CAM · pydicom · Pillow/NumPy · SQLite · ReportLab · HTML/CSS/JavaScript · pytest.
+Python · FastAPI · PyTorch/torchvision (DenseNet-121, transfer learning) · Grad-CAM · pydicom · Pillow/NumPy · SQLite · ReportLab · HTML/CSS/JavaScript · pytest · GitHub Actions · Docker.
 
 ## Estructura del repositorio
 
@@ -90,12 +94,16 @@ RadioTriaje-OK/
 ├── data/samples/       Radiografías de ejemplo para la demo
 ├── docs/               Entregables NF1–NF4, guías, diagramas y resultados
 ├── environment/        requirements*.txt
-└── .env.example
+├── run.sh · Makefile · Dockerfile · docker-compose.yml · .env.example
+└── .github/workflows/  Integración continua (tests en cada push)
 ```
 
 ## Documentación
 
-- Entregables por fase en `docs/`
+- [Guía de usuario](docs/GUIA_USUARIO.md)
+- [Guía técnica](docs/GUIA_TECNICA.md)
+- [Guía de despliegue](docs/GUIA_DESPLIEGUE.md)
+- Entregables por fase en `docs/` (NF1 a NF4)
 
 ## Datos y licencias
 
@@ -104,4 +112,4 @@ Dataset: *Chest X-Ray Images (Pneumonia)*, Kermany et al. (2018), publicado en K
 ## Versionado
 
 - `main`: versión estable.
-- Tag **`v0.9.0`**: producto funcional (NF3).
+- Tag **`v1.0.0`**: entrega final (NF4).

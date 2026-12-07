@@ -19,3 +19,7 @@ def test_lista_de_trabajo_ordenada_y_revision(tmp_path):
     assert [e["id"] for e in db.listar_estudios(solo_pendientes=True)] == ["e3", "e1"]
     assert db.registrar_revision("no-existe", True, "") is None
 
+    stats = db.estadisticas()
+    assert stats["total_estudios"] == 3 and stats["pendientes"] == 2
+    assert stats["por_prioridad"] == {"CRITICO": 1, "URGENTE": 1, "NORMAL": 1}
+    assert stats["concordancia_medico_modelo"] == 1.0

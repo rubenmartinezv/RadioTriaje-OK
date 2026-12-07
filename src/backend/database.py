@@ -82,6 +82,34 @@ class Database:
                 return None
         return self.obtener_estudio(estudio_id)
 
+    def estadisticas(self, umbral_positivo: float = 0.5) -> dict:
+        with self._conexion() as con:
+            total = con.execute("SELECT COUNT(*) FROM estudios").fetchone()[0]
+            por_prioridad = {
+                f["prioridad"]: f["n"]
+                for f in con.execute("SELECT prioridad, COUNT(*) AS n FROM estudios GROUP BY prioridad")
+            }
+            fila = con.execute(
+                "SELECT AVG(tiempo_ms), AVG(prob_neumonia), SUM(revisado) FROM estudios"
+            ).fetchone()
+            concordancia = con.execute(
+                "SELECT COUNT(*), SUM(CASE WHEN (prob_neumonia >= ?) = hallazgo_confirmado THEN 1 ELSE 0 END) "
+                "FROM estudios WHERE revisado = 1",
+                (umbral_positivo,),
+            ).fetchone()
+
+        revisados = concordancia[0] or 0
+        return {
+            "total_estudios": total,
+            "por_prioridad": {p: por_prioridad.get(p, 0) for p in ("CRITICO", "URGENTE", "NORMAL")},
+            "pendientes": total - (fila[2] or 0),
+            "revisados": revisados,
+            "tiempo_medio_ms": round(fila[0], 1) if fila[0] is not None else None,
+            "prob_media": round(fila[1], 3) if fila[1] is not None else None,
+            # % de casos revisados en los que el médico coincide con el modelo
+            "concordancia_medico_modelo": round(concordancia[1] / revisados, 3) if revisados else None,
+        }
+
 
 def _a_dict(fila: sqlite3.Row) -> dict:
     d = dict(fila)

@@ -92,9 +92,20 @@ async function cargarCola() {
     : `<tr><td colspan="6" class="vacio">No hay estudios.</td></tr>`;
 }
 
+async function cargarKpis() {
+  const s = await api("/api/estadisticas");
+  $("kpi-total").textContent = s.total_estudios;
+  $("kpi-critico").textContent = s.por_prioridad.CRITICO;
+  $("kpi-urgente").textContent = s.por_prioridad.URGENTE;
+  $("kpi-normal").textContent = s.por_prioridad.NORMAL;
+  $("kpi-pendientes").textContent = s.pendientes;
+  $("kpi-tiempo").textContent = s.tiempo_medio_ms ?? "–";
+  $("kpi-concordancia").textContent = s.concordancia_medico_modelo == null ? "–" : porcentaje(s.concordancia_medico_modelo);
+}
+
 async function refrescar() {
   try {
-    await cargarCola();
+    await Promise.all([cargarCola(), cargarKpis()]);
   } catch (e) {
     mostrarMensaje(`No se pudo actualizar: ${e.message}`);
   }
