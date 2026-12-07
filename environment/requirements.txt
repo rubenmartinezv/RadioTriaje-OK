@@ -1,43 +1,11 @@
-# ==============================================================================
-# RadioTriage-AI: Requisitos y Dependencias con Versiones Fijadas (Pinned)
-# 100% Python - Libre de Dependencias Java/JVM - Arquitectura SOTA 2024-2026
-# ==============================================================================
-
-# Core Web & API Asíncrona
-fastapi==0.141.1
-uvicorn==0.52.4
-starlette==1.6.0
-pydantic==2.13.5
-pydantic_core==2.46.5
-python-multipart==0.0.32
-
-# Seguridad, Autenticación y RBAC
-bcrypt==5.0.0
-PyJWT==2.13.0
-passlib==1.7.4
-
-# Persistencia y Big Data Sanitario (OLAP In-Process & Columnar)
-sqlalchemy==2.0.52
-duckdb==1.5.5
-
-# Procesamiento de Imagen Médica & Formato DICOM
-numpy==2.5.3
-pillow==12.3.0
-pydicom==3.0.2
-
-# Deep Learning, Explicabilidad SOTA e Inferencia
-torch==2.14.0+cpu
-torchvision==0.29.0+cpu
-monai==1.3.2
-
-# Generación de Informes Clínicos Oficiales
-reportlab==5.0.1
-
-# Utilidades de Red e Inspección de Tipos
-httpx==0.28.1
-typing_extensions==4.16.0
-typing-inspection==0.4.4
-anyio==4.15.1
-click==8.5.0
-Jinja2==3.1.6
-MarkupSafe==3.0.3
+# RadioTriaje-AI · dependencias de ejecución (Python 3.10 o superior)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+numpy>=1.26
+pillow>=10.0
+pydicom>=2.4
+reportlab>=4.0
+torch>=2.2
+torchvision>=0.17

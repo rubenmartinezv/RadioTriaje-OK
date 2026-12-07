@@ -1,53 +1,87 @@
-# RadioTriage-AI
+# RadioTriaje-AI
 
-> **Sistema de Priorización y Triaje Radiológico Torácico de Urgencias mediante Deep Learning Explicable (Grad-CAM) y Arquitectura Sanitaria Ligera**
+> Sistema de priorización (triaje) de radiografías de tórax en Urgencias con Deep Learning explicable (DenseNet-121 + Grad-CAM).
 
----
+RadioTriaje-AI analiza una radiografía de tórax (PNG, JPG o DICOM), estima la **probabilidad de neumonía**, le asigna un **semáforo de prioridad** (🔴 Crítico · 🟠 Urgente · 🟢 Normal), muestra un **mapa de calor Grad-CAM** con las zonas que más pesan en la decisión y ordena una **lista de trabajo** para que los casos más graves se revisen antes. Genera además un **preinforme en PDF**.
 
-##  Objetivo del Proyecto
+⚠️ Es una herramienta de **apoyo**: no diagnostica. La decisión final corresponde siempre al facultativo, que confirma o descarta cada hallazgo.
 
-El objetivo principal de **RadioTriage-AI** es diseñar, implementar y validar un sistema de soporte a la decisión clínica y triaje asistencial automatizado para los Servicios de Urgencias hospitalarios.
+## Integrantes
 
-A través del análisis de radiografías de tórax (en estándar médico **DICOM** e imágenes digitales convencionales), el sistema:
-1. Detecta y clasifica la probabilidad de patologías agudas de alto impacto (*Neumotórax, Derrame Pleural, Consolidación / Neumonía*).
-2. Asigna un nivel de prioridad de triaje mediante un semáforo clínico ( Crítico,  Urgente,  Normal) para reordenar la lista de trabajo y reducir los tiempos de atención en casos potencialmente letales.
-3. Proporciona explicabilidad visual mediante mapas térmicos de activación convolucional (**Grad-CAM**), permitiendo al personal médico verificar la región anatómica responsable de la sospecha diagnóstica.
+| Integrante | Aportación |
+|---|---|
+| Miguel Carlos Martín González | NF1: propuesta, viabilidad y selección inicial de datos |
+| Rubén Martínez Vizcaino | NF2–NF4: diseño técnico, implementación, automatización, documentación y presentación |
 
----
+Docente: José Miguel Ruiz Guevara · Curso de Especialización en IA y Big Data · Grupo 8
 
-##  Miembros del Equipo
-* Profesor **José Miguel Ruíz Guevara**
-* **Miguel Carlos Martín González**  
-  * *Correo electrónico:* `tete11cohete@gmail.com`  
-  * *Rol en el proyecto:En este momento y dada la falta de comunicación asumiré de momento todos los roles
-    * Coordinación general y desarrollo modular de las áreas de **Data Engineering**, **Machine Learning**, **Platform Engineering** y **BI / Especialidad Clínica**.
-* **Alejandro Quesada Martínez**
-* **Jaime Blanco Carrasco**
-* **Rubén Martínez Vizcaino**
----
+> Este repositorio continúa el original del grupo ([tetecohete11/RadioTriaje-AI](https://github.com/tetecohete11/RadioTriaje-AI)), del que se ha importado la entrega de NF1.
 
-##  Organización del Repositorio y Metodología
+## Arquitectura (resumen)
 
-El proyecto se desarrollará a lo largo del semestre conforme a los cuatro núcleos formativos del módulo:
-* **Fase 0 (NF1):** Presentación y viabilidad del proyecto *(Septiembre 2026)*.
-* **Fase 1 (NF2):** Documentación técnica, diseño de arquitectura y preprocesamiento de datos *(Octubre 2026)*.
-* **Fase 2 (NF3):** Pipeline de entrenamiento supervisado (Transfer Learning) y producto funcional *(Noviembre 2026)*.
-* **Fase 3 (NF4):** Despliegue, contenedorización y defensa académica *(Diciembre 2026)*.
-
-### Estructura de Directorios
-
-```text
-RadioTriage-AI/
-├── docs/             # Documentación técnica, memorias y entregables de cada fase
-├── src/              # Código fuente modular (ingesta, modelos, explicabilidad, API)
-├── data/             # Directorio para muestras de datos y validación (.gitkeep)
-├── environment/      # Definición de dependencias y entornos reproducibles
-├── README.md         # Descripción general y guía del repositorio
-└── .gitignore        # Exclusión de datos pesados, binarios y entornos virtuales
+```
+Navegador (HTML/CSS/JS) ──HTTP──► FastAPI (src/backend/main.py)
+                                   ├─ preprocessing.py  carga y valida PNG/JPG/DICOM
+                                   ├─ inference.py      DenseNet-121 + Grad-CAM (PyTorch)
+                                   ├─ triage.py         semáforo por umbrales
+                                   ├─ report.py         preinforme PDF
+                                   └─ database.py ────► SQLite (storage/radiotriaje.db) + imágenes
+Entrenamiento offline: src/training (Google Colab, GPU) ──► models/radiotriaje_densenet121.pt
 ```
 
-### Reglas de Trabajo Colaborativo y Control de Versiones
+Diagrama completo: [`docs/diagramas/arquitectura.png`](docs/diagramas/arquitectura.png)
 
-1. **Gestión de ramas:** La rama principal `main` contendrá exclusivamente versiones estables y validadas de los entregables. Los desarrollos se realizarán en ramas funcionales (`feature/`, `docs/`, `data/`).
-2. **Trazabilidad mediante Issues y Pull Requests:** Toda incorporación de código o documentación estará respaldada por un *Issue* previo y se integrará mediante *Pull Request (PR)* con registro de decisiones técnicas.
-3. **Reproducibilidad:** Las dependencias del proyecto se declaran de forma estricta en el directorio `environment/`.
+## Cómo ejecutar
+
+Requisitos: **Python 3.10+** y el modelo entrenado en `models/`.
+
+```bash
+git clone https://github.com/rubenmartinezv/RadioTriaje-OK.git
+cd RadioTriaje-OK
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r environment/requirements-dev.txt
+python -m pytest                       # tests
+uvicorn src.backend.main:app --port 8000
+```
+
+Abre **http://localhost:8000**. La API documentada está en **http://localhost:8000/docs**.
+
+Variables de entorno: ver [`.env.example`](.env.example) (sin secretos).
+
+### Obtener el modelo
+
+El modelo se entrena en Google Colab con GPU (≈20 min): abre `src/training/RadioTriaje_Entrenamiento_Colab.ipynb` en Colab, elige GPU T4 y ejecuta todo. Descomprime el `radiotriaje_entrega.zip` resultante en la raíz del repositorio. Así se crean `models/`, `docs/resultados/` y `data/samples/` (radiografías de ejemplo para probar).
+
+## Tecnologías
+
+Python · FastAPI · PyTorch/torchvision (DenseNet-121, transfer learning) · Grad-CAM · pydicom · Pillow/NumPy · SQLite · ReportLab · HTML/CSS/JavaScript · pytest.
+
+## Estructura del repositorio
+
+```text
+RadioTriaje-OK/
+├── src/
+│   ├── backend/        API, preprocesado, inferencia, triaje, BD e informes
+│   ├── frontend/       Interfaz web (index.html, app.js, styles.css)
+│   └── training/       Entrenamiento (train.py y notebook de Colab)
+├── tests/              Tests automáticos (pytest)
+├── models/             Modelo entrenado (.pt)
+├── data/samples/       Radiografías de ejemplo para la demo
+├── docs/               Entregables NF1–NF4, guías, diagramas y resultados
+├── environment/        requirements*.txt
+└── .env.example
+```
+
+## Documentación
+
+- Entregables por fase en `docs/`
+
+## Datos y licencias
+
+Dataset: *Chest X-Ray Images (Pneumonia)*, Kermany et al. (2018), publicado en Kaggle bajo licencia **CC BY 4.0**. Son imágenes anonimizadas: el sistema no guarda datos personales, solo un seudónimo opcional.
+
+## Versionado
+
+- `main`: versión estable.
+- Tag **`v0.9.0`**: producto funcional (NF3).

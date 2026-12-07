@@ -1,0 +1,149 @@
+// Interfaz web de RadioTriaje-AI (JavaScript sin frameworks).
+
+const ETIQUETA = { CRITICO: "🔴 Crítico", URGENTE: "🟠 Urgente", NORMAL: "🟢 Normal" };
+const $ = (id) => document.getElementById(id);
+
+function escapar(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
+}
+
+function porcentaje(p) {
+  return `${(p * 100).toFixed(1)} %`;
+}
+
+function fecha(iso) {
+  return iso ? new Date(iso).toLocaleString("es-ES") : "–";
+}
+
+async function api(url, opciones = {}) {
+  const resp = await fetch(url, opciones);
+  if (!resp.ok) {
+    let detalle = `Error ${resp.status}`;
+    try {
+      const cuerpo = await resp.json();
+      detalle = typeof cuerpo.detail === "string" ? cuerpo.detail : detalle;
+    } catch (_) { /* respuesta sin JSON */ }
+    throw new Error(detalle);
+  }
+  return resp.json();
+}
+
+function mostrarMensaje(texto) {
+  const caja = $("mensaje");
+  caja.textContent = texto;
+  caja.hidden = !texto;
+}
+
+async function comprobarModelo() {
+  const estado = $("estado-modelo");
+  try {
+    const salud = await api("/api/health");
+    if (salud.modelo_cargado) {
+      estado.textContent = `Modelo activo: ${salud.modelo_version}`;
+      estado.className = "estado ok";
+    } else {
+      estado.textContent = "Modelo no cargado";
+      estado.className = "estado error";
+    }
+  } catch (e) {
+    estado.textContent = "Servidor no disponible";
+    estado.className = "estado error";
+  }
+}
+
+function pintarResultado(e) {
+  $("resultado").className = "";
+  $("resultado").innerHTML = `
+    <p><span class="semaforo ${e.prioridad}">${ETIQUETA[e.prioridad]}</span></p>
+    <p>${escapar(e.descripcion || "")}</p>
+    <p><strong>Probabilidad de neumonía:</strong> ${porcentaje(e.prob_neumonia)}</p>
+    <div class="barra" role="img" aria-label="Probabilidad ${porcentaje(e.prob_neumonia)}">
+      <span style="width:${(e.prob_neumonia * 100).toFixed(1)}%"></span>
+    </div>
+    <div class="imagenes">
+      <figure><img src="/media/${e.imagen_path}" alt="Radiografía analizada">
+        <figcaption>Radiografía · ${escapar(e.paciente_ref)}</figcaption></figure>
+      <figure><img src="/media/${e.heatmap_path}" alt="Mapa de calor Grad-CAM: zonas que más influyen en la predicción">
+        <figcaption>Grad-CAM: en rojo, las zonas que más pesan en la decisión</figcaption></figure>
+    </div>
+    <p><small>Modelo ${escapar(e.modelo_version)} · ${e.tiempo_ms} ms</small></p>
+    <div class="acciones">
+      <a class="boton secundario" href="/api/estudios/${e.id}/informe" download>Descargar preinforme PDF</a>
+      <button type="button" onclick="revisar('${e.id}', true)">Confirmar hallazgo</button>
+      <button type="button" class="secundario" onclick="revisar('${e.id}', false)">Descartar hallazgo</button>
+    </div>`;
+}
+
+async function cargarCola() {
+  const solo = $("solo-pendientes").checked;
+  const estudios = await api(`/api/estudios?solo_pendientes=${solo}`);
+  $("cola").innerHTML = estudios.length
+    ? estudios.map((e) => `
+      <tr>
+        <td><span class="semaforo ${e.prioridad}">${ETIQUETA[e.prioridad]}</span></td>
+        <td>${escapar(e.paciente_ref)}</td>
+        <td>${porcentaje(e.prob_neumonia)}</td>
+        <td>${fecha(e.fecha_subida)}</td>
+        <td>${e.revisado ? (e.hallazgo_confirmado ? "Revisado: confirmado" : "Revisado: descartado") : "Pendiente"}</td>
+        <td><button type="button" class="secundario" onclick="verEstudio('${e.id}')">Ver</button></td>
+      </tr>`).join("")
+    : `<tr><td colspan="6" class="vacio">No hay estudios.</td></tr>`;
+}
+
+async function refrescar() {
+  try {
+    await cargarCola();
+  } catch (e) {
+    mostrarMensaje(`No se pudo actualizar: ${e.message}`);
+  }
+}
+
+async function verEstudio(id) {
+  try {
+    pintarResultado(await api(`/api/estudios/${id}`));
+    $("titulo-resultado").scrollIntoView({ behavior: "smooth" });
+  } catch (e) {
+    mostrarMensaje(e.message);
+  }
+}
+
+async function revisar(id, confirmado) {
+  const comentario = prompt(confirmado ? "Comentario (opcional):" : "Motivo del descarte (opcional):") ?? "";
+  try {
+    await api(`/api/estudios/${id}/revision`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hallazgo_confirmado: confirmado, comentario }),
+    });
+    mostrarMensaje("");
+    await refrescar();
+  } catch (e) {
+    mostrarMensaje(e.message);
+  }
+}
+
+$("form-subida").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const boton = $("btn-analizar");
+  mostrarMensaje("");
+  boton.disabled = true;
+  boton.textContent = "Analizando…";
+  try {
+    const datos = new FormData(ev.target);
+    pintarResultado(await api("/api/estudios", { method: "POST", body: datos }));
+    ev.target.reset();
+    await refrescar();
+  } catch (e) {
+    mostrarMensaje(e.message);
+  } finally {
+    boton.disabled = false;
+    boton.textContent = "Analizar";
+  }
+});
+
+$("solo-pendientes").addEventListener("change", refrescar);
+
+comprobarModelo();
+refrescar();

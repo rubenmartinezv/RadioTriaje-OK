@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RadioTriaje-AI · Triaje radiológico de tórax</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>RadioTriaje-AI</h1>
+      <p class="subtitulo">Priorización de radiografías de tórax en Urgencias · Herramienta de apoyo, no diagnóstica</p>
+    </div>
+    <div id="estado-modelo" class="estado" role="status">Comprobando modelo…</div>
+  </header>
+
+  <main>
+    <div class="rejilla">
+      <section class="tarjeta" aria-labelledby="titulo-subida">
+        <h2 id="titulo-subida">1. Analizar radiografía</h2>
+        <form id="form-subida">
+          <label for="fichero">Radiografía de tórax (PNG, JPG o DICOM)</label>
+          <input id="fichero" name="fichero" type="file" accept=".png,.jpg,.jpeg,.dcm,.dicom" required>
+          <label for="paciente_ref">Referencia del paciente (seudónimo, opcional)</label>
+          <input id="paciente_ref" name="paciente_ref" type="text" maxlength="40" pattern="[A-Za-z0-9_\-]*"
+                 placeholder="p. ej. URG-0001" aria-describedby="ayuda-ref">
+          <small id="ayuda-ref">No introduzcas nombres ni datos personales.</small>
+          <button type="submit" id="btn-analizar">Analizar</button>
+        </form>
+        <div id="mensaje" role="alert" class="mensaje" hidden></div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-resultado" aria-live="polite">
+        <h2 id="titulo-resultado">2. Resultado</h2>
+        <div id="resultado" class="vacio">Sube una radiografía para ver el resultado.</div>
+      </section>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-cola">
+      <div class="cola-cabecera">
+        <h2 id="titulo-cola">3. Lista de trabajo (ordenada por prioridad)</h2>
+        <label class="check"><input type="checkbox" id="solo-pendientes" checked> Solo pendientes</label>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Prioridad</th><th scope="col">Paciente</th><th scope="col">Prob. neumonía</th>
+                <th scope="col">Fecha</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr>
+          </thead>
+          <tbody id="cola"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    RadioTriaje-AI v1.0.0 · El resultado es orientativo: la decisión clínica corresponde siempre al facultativo.
+    · <a href="/docs">Documentación de la API</a>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

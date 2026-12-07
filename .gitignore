@@ -54,3 +54,13 @@ data/*
 *.db
 *.log
 *.parquet
+
+# ---- Añadido en NF3/NF4 ----
+# El modelo entrenado (≈28 MB) sí se versiona para que el repo sea reproducible
+!models/radiotriaje_densenet121.pt
+# Radiografías de ejemplo para la demo (dataset CC BY 4.0)
+!data/samples/
+!data/samples/*
+# Datos generados en ejecución (base de datos, imágenes subidas, logs)
+storage/
+*.zip
