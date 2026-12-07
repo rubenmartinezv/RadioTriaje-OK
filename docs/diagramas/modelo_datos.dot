@@ -1,0 +1,41 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.3, label="Modelo de datos (SQLite)", labelloc=t, fontsize=16];
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  estudios [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#1f5fa8">
+   <TR><TD BGCOLOR="#1f5fa8" COLSPAN="2"><FONT COLOR="white"><B>ESTUDIOS</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT"><B>PK id</B></TD><TD ALIGN="LEFT">TEXT (uuid 12)</TD></TR>
+   <TR><TD ALIGN="LEFT">paciente_ref</TD><TD ALIGN="LEFT">TEXT (seudónimo)</TD></TR>
+   <TR><TD ALIGN="LEFT">fichero_nombre</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT">formato</TD><TD ALIGN="LEFT">TEXT (PNG/JPG/DICOM)</TD></TR>
+   <TR><TD ALIGN="LEFT">fecha_subida</TD><TD ALIGN="LEFT">TEXT ISO-8601</TD></TR>
+   <TR><TD ALIGN="LEFT">prob_neumonia</TD><TD ALIGN="LEFT">REAL [0-1]</TD></TR>
+   <TR><TD ALIGN="LEFT">prioridad</TD><TD ALIGN="LEFT">TEXT CHECK</TD></TR>
+   <TR><TD ALIGN="LEFT">orden_prioridad</TD><TD ALIGN="LEFT">INTEGER 1-3</TD></TR>
+   <TR><TD ALIGN="LEFT">modelo_version</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT">tiempo_ms</TD><TD ALIGN="LEFT">REAL</TD></TR>
+   <TR><TD ALIGN="LEFT">imagen_path</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT">heatmap_path</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">revisado</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">INTEGER 0/1</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">hallazgo_confirmado</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">INTEGER 0/1 · NULL</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">comentario</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">TEXT</TD></TR>
+   <TR><TD ALIGN="LEFT" BGCOLOR="#eef3fa">fecha_revision</TD><TD ALIGN="LEFT" BGCOLOR="#eef3fa">TEXT</TD></TR>
+  </TABLE>>];
+  modelo [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2e7d32">
+   <TR><TD BGCOLOR="#2e7d32" COLSPAN="2"><FONT COLOR="white"><B>MODELO (checkpoint .pt)</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT"><B>version</B></TD><TD ALIGN="LEFT">str</TD></TR>
+   <TR><TD ALIGN="LEFT">arch</TD><TD ALIGN="LEFT">densenet121</TD></TR>
+   <TR><TD ALIGN="LEFT">classes</TD><TD ALIGN="LEFT">[NORMAL, PNEUMONIA]</TD></TR>
+   <TR><TD ALIGN="LEFT">metrics</TD><TD ALIGN="LEFT">dict</TD></TR>
+   <TR><TD ALIGN="LEFT">state_dict</TD><TD ALIGN="LEFT">pesos</TD></TR>
+  </TABLE>>];
+  ficheros [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#6a3fa0">
+   <TR><TD BGCOLOR="#6a3fa0"><FONT COLOR="white"><B>FICHEROS (storage/media)</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">{id}_original.png</TD></TR>
+   <TR><TD ALIGN="LEFT">{id}_gradcam.png</TD></TR>
+  </TABLE>>];
+  modelo -> estudios [label=" 1 : N\n(modelo_version)", fontsize=9, fontname="Helvetica"];
+  estudios -> ficheros [label=" 1 : 2\n(imagen_path, heatmap_path)", fontsize=9, fontname="Helvetica"];
+}
