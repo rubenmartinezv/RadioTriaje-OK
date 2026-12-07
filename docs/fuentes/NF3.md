@@ -46,7 +46,7 @@
 
 # 2. Guía de ejecución local
 
-**Qué hace falta:** Python 3.10 o superior, `git`, unos 3 GB libres (por PyTorch) y el modelo `radiotriaje_densenet121.pt`, que se descarga de la sección [Releases](https://github.com/rubenmartinezv/RadioTriaje-OK/releases) del repositorio y se copia en la carpeta `models/`.
+**Qué hace falta:** Python 3.10 a 3.13 (PyTorch todavía no funciona con 3.14), `git`, unos 3 GB libres (por PyTorch) y el modelo `radiotriaje_densenet121.pt`, que se descarga de la sección [Releases](https://github.com/rubenmartinezv/RadioTriaje-OK/releases) del repositorio y se copia en la carpeta `models/`.
 
 **Pasos (Mac o Linux):**
 
