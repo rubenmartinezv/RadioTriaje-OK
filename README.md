@@ -33,7 +33,7 @@ Me he apoyado en la teoría de Sistemas de Big Data y Big Data Aplicado, y en la
 
 ### Una reflexión sobre el trabajo en grupo
 
-Muchos elegimos un curso online porque no podemos comprometernos con horarios fijos y necesitamos organizar nuestro tiempo por nuestra cuenta. Un proyecto en grupo choca un poco con eso: cada uno avanza a un ritmo distinto y es difícil mantener la continuidad. Lo comento como sugerencia: quizá en este formato funcionaría mejor un proyecto individual, o grupos con hitos y responsabilidades individuales más marcados.
+Entiendo que lo ideal es hacer el proyecto en grupo, porque así aprendemos unos de otros. De hecho, para mí ese era el aliciente, a pesar de lo que me cuesta compaginar el tiempo. Pero en nuestro caso ha sido imposible: no nos conocíamos, no hemos tenido seguimiento ni conversaciones para ver cómo iba cada uno, y eso ha sido cosa de todos. Muchos elegimos un curso online precisamente porque no podemos comprometernos con horarios fijos, y un proyecto en grupo choca un poco con eso. Quizá ayudaría tener algún punto de seguimiento con el grupo a lo largo del curso, o hitos y responsabilidades individuales más marcados.
 
 ## Arquitectura (resumen)
 
