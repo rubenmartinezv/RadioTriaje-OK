@@ -29,7 +29,11 @@ Por eso el alcance se recortó a una sola patología (neumonía), para poder ter
 
 ### Ayudas utilizadas
 
-Me he apoyado en la teoría de las asignaturas de Sistemas de Big Data y Big Data Aplicado, y de las asignaturas de la primera evaluación: Modelos de Inteligencia Artificial, Programación de Inteligencia Artificial y Sistemas de Aprendizaje Automático. También he usado asistentes de IA (Claude) como ayuda para generar buena parte del código y de la documentación a partir de mis indicaciones. Todo lo he revisado, probado y entiendo cómo funciona.
+Me he apoyado en la teoría de Sistemas de Big Data y Big Data Aplicado, y en las asignaturas de la primera evaluación: Modelos de Inteligencia Artificial, Programación de Inteligencia Artificial y Sistemas de Aprendizaje Automático. También he contado con el apoyo de asistentes de IA durante el desarrollo y la documentación.
+
+### Una reflexión sobre el trabajo en grupo
+
+Muchos elegimos un curso online porque no podemos comprometernos con horarios fijos y necesitamos organizar nuestro tiempo por nuestra cuenta. Un proyecto en grupo choca un poco con eso: cada uno avanza a un ritmo distinto y es difícil mantener la continuidad. Lo comento como sugerencia: quizá en este formato funcionaría mejor un proyecto individual, o grupos con hitos y responsabilidades individuales más marcados.
 
 ## Arquitectura (resumen)
 
