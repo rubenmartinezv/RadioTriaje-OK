@@ -5,7 +5,7 @@
 <p>Sistema para priorizar radiografías de tórax en Urgencias<br>con una red neuronal y mapas de calor (Grad-CAM)</p>
 <table class="datos-portada">
 <tr><td>Grupo</td><td>8</td></tr>
-<tr><td>Integrantes</td><td>Rubén Martínez Vizcaino · Miguel Carlos Martín González</td></tr>
+<tr><td>Integrantes</td><td>Rubén Martínez Vizcaino · Jaime Blanco Carrasco<br>Miguel Carlos Martín González · Alejandro Quesada Martínez</td></tr>
 <tr><td>Docente</td><td>José Miguel Ruiz Guevara</td></tr>
 <tr><td>Repositorio</td><td>{{ repo_url }}</td></tr>
 <tr><td>Fecha</td><td>{{ fecha }}</td></tr>
@@ -19,9 +19,11 @@
 | Integrante | Rol principal | Qué hace |
 |---|---|---|
 | Rubén Martínez Vizcaino | Data, ML, backend y frontend | Diseño técnico, datos, entrenamiento, API, web, automatización y documentación |
+| Jaime Blanco Carrasco | Fase 2 (asignado al principio) | Dejó de responder y su trabajo no llegó al repositorio |
 | Miguel Carlos Martín González | Idea y viabilidad | Propuesta inicial y viabilidad (NF1) y búsqueda de datasets |
+| Alejandro Quesada Martínez | — | Sin aportación |
 
-> Empezamos el grupo cuatro personas. Dos lo dejaron y con el otro compañero ha costado coordinarse. Por eso he planteado el diseño de forma que una sola persona lo pueda sacar adelante: menos alcance, pero terminado y funcionando.
+> Partimos de la base de Miguel Carlos (NF1). Después, él y Alejandro dejaron de responder. Jaime se encargó de esta fase, pero también dejó de contestar y a pocos días de la entrega no había nada en el repositorio, así que la he hecho yo. Por eso he planteado el diseño de forma que una sola persona lo pueda sacar adelante: menos alcance, pero terminado y funcionando.
 
 # 2. Resumen ejecutivo
 
@@ -205,7 +207,7 @@ Solo hace falta una tabla, **`estudios`**, con clave primaria `id`:
 | H4 · Automatización, documentación y tag v1.0.0 | 9 dic | H3 |
 | H5 · Presentación en directo | 10 dic | H4 |
 
-**Reparto:** las partes técnicas (datos, modelo, backend, web) las hago yo, Rubén. Miguel hizo la propuesta y la viabilidad de NF1.
+**Reparto:** las partes técnicas (datos, modelo, backend, web) las hago yo, Rubén. Miguel Carlos hizo la propuesta y la viabilidad de NF1. Jaime y Alejandro no han participado en estas fases.
 
 **Riesgos del plan:** que Colab no me dé GPU (lo intento más tarde o entreno menos épocas), problemas instalando cosas en el Mac (tengo Docker como alternativa) y falta de tiempo (por eso ya he recortado a una sola patología).
 

@@ -1,0 +1,94 @@
+{
+  "version": "densenet121-neumonia-2026-12-07",
+  "dataset": "Chest X-Ray Images (Pneumonia) - Kermany et al. - CC BY 4.0",
+  "clases": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "imagenes": {
+    "entrenamiento": 4694,
+    "validacion": 522,
+    "test": 624
+  },
+  "hiperparametros": {
+    "epocas": 5,
+    "batch": 32,
+    "lr": 0.0001,
+    "img_size": 224
+  },
+  "test_umbral_0_5": {
+    "accuracy": 0.9342948717948718,
+    "sensibilidad": 0.9923076923076923,
+    "especificidad": 0.8376068376068376,
+    "precision": 0.9105882352941177,
+    "auc_roc": 0.9804076265614727,
+    "matriz_confusion": [
+      [
+        196,
+        38
+      ],
+      [
+        3,
+        387
+      ]
+    ],
+    "umbral": 0.5,
+    "n": 624
+  },
+  "test_umbral_0_8": {
+    "accuracy": 0.9407051282051282,
+    "sensibilidad": 0.9769230769230769,
+    "especificidad": 0.8803418803418803,
+    "precision": 0.9315403422982885,
+    "auc_roc": 0.9804076265614727,
+    "matriz_confusion": [
+      [
+        206,
+        28
+      ],
+      [
+        9,
+        381
+      ]
+    ],
+    "umbral": 0.8,
+    "n": 624
+  },
+  "historial": [
+    {
+      "epoca": 1,
+      "perdida_entrenamiento": 0.12918544255917663,
+      "val_accuracy": 0.9578544061302682,
+      "val_auc": 0.9983843668256654,
+      "segundos": 139.1
+    },
+    {
+      "epoca": 2,
+      "perdida_entrenamiento": 0.06298684117689404,
+      "val_accuracy": 0.9674329501915708,
+      "val_auc": 0.9987113402061856,
+      "segundos": 133.1
+    },
+    {
+      "epoca": 3,
+      "perdida_entrenamiento": 0.04877495747075456,
+      "val_accuracy": 0.9655172413793104,
+      "val_auc": 0.9994229881520235,
+      "segundos": 131.1
+    },
+    {
+      "epoca": 4,
+      "perdida_entrenamiento": 0.031447481225920476,
+      "val_accuracy": 0.9904214559386973,
+      "val_auc": 0.9993845206954916,
+      "segundos": 131.8
+    },
+    {
+      "epoca": 5,
+      "perdida_entrenamiento": 0.027519591215761433,
+      "val_accuracy": 0.9904214559386973,
+      "val_auc": 0.9993268195106939,
+      "segundos": 130.7
+    }
+  ]
+}

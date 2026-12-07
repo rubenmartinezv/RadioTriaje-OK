@@ -51,7 +51,7 @@ Diagrama completo: [`docs/diagramas/arquitectura.png`](docs/diagramas/arquitectu
 
 ## Cómo ejecutar
 
-Requisitos: **Python 3.10+** y el modelo entrenado en `models/`.
+Requisitos: **Python 3.10+** y el modelo entrenado en `models/` (ver *Obtener el modelo*).
 
 ```bash
 git clone https://github.com/rubenmartinezv/RadioTriaje-OK.git
@@ -69,7 +69,9 @@ Variables de entorno: ver [`.env.example`](.env.example) (sin secretos).
 
 ### Obtener el modelo
 
-El modelo se entrena en Google Colab con GPU (≈20 min): abre `src/training/RadioTriaje_Entrenamiento_Colab.ipynb` en Colab, elige GPU T4 y ejecuta todo. Descomprime el `radiotriaje_entrega.zip` resultante en la raíz del repositorio. Así se crean `models/`, `docs/resultados/` y `data/samples/` (radiografías de ejemplo para probar).
+El modelo entrenado (`radiotriaje_densenet121.pt`, ≈28 MB) está adjunto en **[Releases](https://github.com/rubenmartinezv/RadioTriaje-OK/releases)**: descárgalo y cópialo en la carpeta `models/`.
+
+Para volver a entrenarlo: abre `src/training/RadioTriaje_Entrenamiento_Colab.ipynb` en Google Colab con GPU T4 y elige "Ejecutar todas" (≈15 min). Al terminar, descomprime `radiotriaje_entrega.zip` en la raíz del repositorio (crea `models/`, `docs/resultados/` y `data/samples/`).
 
 ## Tecnologías
 
