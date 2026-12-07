@@ -24,6 +24,7 @@ MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto
 EXCLUIR = {".git", ".venv", "storage", "__pycache__", ".pytest_cache", "fuentes", "capturas", ".github"}
 
 DOCUMENTOS = {
+    "NF1": ["NF1_Presentacion_alineacion_viabilidad.pdf"],
     "NF2": ["NF2_Documentacion_y_Diseno_Tecnico.pdf"],
     "NF3": ["NF3_Producto_Funcional_Local_y_Repositorio.pdf"],
     "NF4": ["NF4_Pulido_Despliegue_y_Presentacion.pdf"],
