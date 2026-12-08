@@ -25,8 +25,9 @@
 | GET | `/api/estudios?solo_pendientes=true` | Lista de trabajo ordenada por prioridad |
 | GET | `/api/estudios/{id}` | Detalle de un estudio |
 | PUT | `/api/estudios/{id}/revision` | JSON `{hallazgo_confirmado, comentario}` |
+| DELETE | `/api/estudios/{id}` | Borra el estudio y sus imágenes (derecho de supresión, RGPD) |
 | GET | `/api/estudios/{id}/informe` | Preinforme PDF |
-| GET | `/api/estadisticas` | KPIs: totales, prioridades, tiempo medio y concordancia |
+| GET | `/api/estadisticas` | KPIs: totales, prioridades, tiempo medio y p95, concordancia y alerta de concordancia |
 
 Documentación interactiva (Swagger): `/docs`.
 
@@ -43,12 +44,12 @@ Códigos de error: `400` (imagen o seudónimo no válidos), `404` (no existe), `
 ## Monitorización
 
 - **Logs**: `storage/logs/app.log` (rotativo, 1 MB × 3). Una línea por análisis con el id, la prioridad, la probabilidad, el tiempo en ms y la versión del modelo, y una por cada revisión.
-- **Métricas en producción** (`/api/estadisticas`): volumen, reparto por prioridad, latencia media y **concordancia médico-modelo**, que sirve como señal de *drift*: si baja, hay que reentrenar.
+- **Métricas en producción** (`/api/estadisticas`): volumen, reparto por prioridad, latencia media y **p95** (la media esconde los análisis lentos) y **concordancia médico-modelo**, que sirve como señal de *drift*: si baja del mínimo (`RT_CONCORDANCIA_MINIMA`, 80 % por defecto, con al menos `RT_REVISIONES_MINIMAS` revisiones) el panel muestra un aviso y queda en el log.
 - **Reentrenamiento**: manual. Se vuelve a ejecutar `train.py` y se sustituye el `.pt` (la nueva versión queda reflejada en cada estudio).
 
 ## Tests
 
-`./run.sh test` ejecuta 26 tests: semáforo, carga y validación de imágenes (también DICOM), base de datos, PDF, la API completa con un modelo simulado y la inferencia y Grad-CAM reales con una DenseNet de pesos aleatorios. GitHub Actions los ejecuta en cada *push* (`.github/workflows/tests.yml`).
+`./run.sh test` ejecuta 29 tests: semáforo, carga y validación de imágenes (también DICOM), base de datos, PDF, la API completa con un modelo simulado y la inferencia y Grad-CAM reales con una DenseNet de pesos aleatorios. GitHub Actions los ejecuta en cada *push* (`.github/workflows/tests.yml`).
 
 ## Seguridad básica
 

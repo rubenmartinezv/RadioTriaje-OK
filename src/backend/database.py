@@ -1,5 +1,6 @@
 """Persistencia en SQLite (sin servidor): estudios analizados y su revisión médica."""
 
+import math
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -31,6 +32,12 @@ CREATE INDEX IF NOT EXISTS idx_estudios_cola ON estudios (revisado, orden_priori
 
 def ahora() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def percentil(valores_ordenados: list, p: float) -> float:
+    """Percentil por el método del rango más cercano (valores ya ordenados de menor a mayor)."""
+    rango = max(1, math.ceil(p / 100 * len(valores_ordenados)))
+    return float(valores_ordenados[rango - 1])
 
 
 class Database:
@@ -82,6 +89,15 @@ class Database:
                 return None
         return self.obtener_estudio(estudio_id)
 
+    def borrar_estudio(self, estudio_id: str) -> Optional[dict]:
+        """Borra un estudio (derecho de supresión). Devuelve lo borrado para poder quitar sus imágenes."""
+        estudio = self.obtener_estudio(estudio_id)
+        if estudio is None:
+            return None
+        with self._conexion() as con:
+            con.execute("DELETE FROM estudios WHERE id = ?", (estudio_id,))
+        return estudio
+
     def estadisticas(self, umbral_positivo: float = 0.5) -> dict:
         with self._conexion() as con:
             total = con.execute("SELECT COUNT(*) FROM estudios").fetchone()[0]
@@ -97,6 +113,7 @@ class Database:
                 "FROM estudios WHERE revisado = 1",
                 (umbral_positivo,),
             ).fetchone()
+            tiempos = [f[0] for f in con.execute("SELECT tiempo_ms FROM estudios ORDER BY tiempo_ms")]
 
         revisados = concordancia[0] or 0
         return {
@@ -105,6 +122,8 @@ class Database:
             "pendientes": total - (fila[2] or 0),
             "revisados": revisados,
             "tiempo_medio_ms": round(fila[0], 1) if fila[0] is not None else None,
+            # p95: el 5 % de los análisis más lentos tarda esto o más (la media esconde los casos lentos)
+            "tiempo_p95_ms": round(percentil(tiempos, 95), 1) if tiempos else None,
             "prob_media": round(fila[1], 3) if fila[1] is not None else None,
             # % de casos revisados en los que el médico coincide con el modelo
             "concordancia_medico_modelo": round(concordancia[1] / revisados, 3) if revisados else None,

@@ -1,4 +1,4 @@
-from src.backend.database import Database, ahora
+from src.backend.database import Database, ahora, percentil
 
 
 def _estudio(i, prob, prioridad, orden):
@@ -23,3 +23,18 @@ def test_lista_de_trabajo_ordenada_y_revision(tmp_path):
     assert stats["total_estudios"] == 3 and stats["pendientes"] == 2
     assert stats["por_prioridad"] == {"CRITICO": 1, "URGENTE": 1, "NORMAL": 1}
     assert stats["concordancia_medico_modelo"] == 1.0
+
+
+
+def test_percentil_y_borrado(tmp_path):
+    tiempos = [50, 50, 60, 50, 70, 50, 60, 50, 50, 4000]
+    assert percentil(sorted(tiempos), 95) == 4000  # la media (449) escondería el caso lento
+    assert percentil([10.0], 95) == 10.0
+
+    db = Database(tmp_path / "t.db")
+    for i, t in enumerate(tiempos):
+        db.insertar_estudio({**_estudio(i, 0.2, "NORMAL", 3), "tiempo_ms": float(t)})
+    assert db.estadisticas()["tiempo_p95_ms"] == 4000.0
+    assert db.borrar_estudio("e0")["id"] == "e0"
+    assert db.borrar_estudio("e0") is None
+    assert db.estadisticas()["total_estudios"] == 9

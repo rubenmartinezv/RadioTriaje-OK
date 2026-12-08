@@ -165,6 +165,19 @@ def create_app(settings: Optional[Settings] = None, predictor=None) -> FastAPI:
         log.info("revision estudio=%s confirmado=%s", estudio_id, revision.hallazgo_confirmado)
         return estudio
 
+    @app.delete("/api/estudios/{estudio_id}")
+    def borrar_estudio(estudio_id: str):
+        """Derecho de supresión (RGPD): borra el estudio y sus imágenes."""
+        estudio = db.borrar_estudio(estudio_id)
+        if estudio is None:
+            raise HTTPException(status_code=404, detail="Estudio no encontrado")
+        for ruta in (estudio["imagen_path"], estudio["heatmap_path"]):
+            fichero = (settings.media_dir / ruta).resolve()
+            if fichero.is_relative_to(settings.media_dir.resolve()):
+                fichero.unlink(missing_ok=True)
+        log.info("borrado estudio=%s", estudio_id)
+        return {"borrado": estudio_id}
+
     @app.get("/api/estudios/{estudio_id}/informe")
     def informe(estudio_id: str):
         estudio = _estudio_o_404(estudio_id)
@@ -177,7 +190,18 @@ def create_app(settings: Optional[Settings] = None, predictor=None) -> FastAPI:
 
     @app.get("/api/estadisticas")
     def estadisticas():
-        return db.estadisticas(umbral_positivo=settings.umbral_urgente)
+        stats = db.estadisticas(umbral_positivo=settings.umbral_urgente)
+        concordancia = stats["concordancia_medico_modelo"]
+        # Alerta tipo SLO: solo con revisiones suficientes para que el porcentaje signifique algo
+        stats["concordancia_minima"] = settings.concordancia_minima
+        stats["alerta_concordancia"] = (
+            concordancia is not None
+            and stats["revisados"] >= settings.revisiones_minimas
+            and concordancia < settings.concordancia_minima
+        )
+        if stats["alerta_concordancia"]:
+            log.warning("concordancia %.3f por debajo del mínimo %.2f", concordancia, settings.concordancia_minima)
+        return stats
 
     app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

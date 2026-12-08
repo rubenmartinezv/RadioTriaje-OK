@@ -57,3 +57,29 @@ def test_sin_modelo_devuelve_503(tmp_path, radiografia_png):
         assert c.get("/api/health").json()["modelo_cargado"] is False
         r = c.post("/api/estudios", files={"fichero": ("rx.png", radiografia_png, "image/png")})
         assert r.status_code == 503
+
+
+def test_borrar_estudio(cliente, radiografia_png):
+    estudio = cliente.post("/api/estudios", files={"fichero": ("rx.png", radiografia_png, "image/png")},
+                           data={"paciente_ref": "URG-0002"}).json()
+    assert cliente.get(f"/media/{estudio['imagen_path']}").status_code == 200
+
+    r = cliente.delete(f"/api/estudios/{estudio['id']}")
+    assert r.status_code == 200 and r.json()["borrado"] == estudio["id"]
+    assert cliente.get(f"/api/estudios/{estudio['id']}").status_code == 404
+    assert cliente.get(f"/media/{estudio['imagen_path']}").status_code == 404
+    assert cliente.delete(f"/api/estudios/{estudio['id']}").status_code == 404
+    assert cliente.get("/api/estadisticas").json()["total_estudios"] == 0
+
+
+def test_alerta_de_concordancia(tmp_path, predictor_falso, radiografia_png):
+    settings = Settings(model_path=tmp_path / "no.pt", storage_dir=tmp_path / "storage",
+                        concordancia_minima=0.8, revisiones_minimas=2)
+    with TestClient(create_app(settings, predictor=predictor_falso(0.92))) as c:
+        ids = [c.post("/api/estudios", files={"fichero": ("rx.png", radiografia_png, "image/png")}).json()["id"]
+               for _ in range(2)]
+        c.put(f"/api/estudios/{ids[0]}/revision", json={"hallazgo_confirmado": True, "comentario": ""})
+        assert c.get("/api/estadisticas").json()["alerta_concordancia"] is False  # 1 revisión: aún no avisa
+        c.put(f"/api/estudios/{ids[1]}/revision", json={"hallazgo_confirmado": False, "comentario": ""})
+        stats = c.get("/api/estadisticas").json()
+        assert stats["concordancia_medico_modelo"] == 0.5 and stats["alerta_concordancia"] is True

@@ -27,6 +27,10 @@ class Settings:
     max_upload_mb: float = field(default_factory=lambda: _env_float("RT_MAX_UPLOAD_MB", 20))
     umbral_critico: float = field(default_factory=lambda: _env_float("RT_UMBRAL_CRITICO", 0.80))
     umbral_urgente: float = field(default_factory=lambda: _env_float("RT_UMBRAL_URGENTE", 0.50))
+    # SLO de la concordancia médico-modelo: por debajo de este valor el panel avisa
+    concordancia_minima: float = field(default_factory=lambda: _env_float("RT_CONCORDANCIA_MINIMA", 0.80))
+    # Con menos revisiones el porcentaje no es fiable y no se avisa
+    revisiones_minimas: float = field(default_factory=lambda: _env_float("RT_REVISIONES_MINIMAS", 5))
 
     @property
     def db_path(self) -> Path:

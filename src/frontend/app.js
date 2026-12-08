@@ -77,6 +77,7 @@ function pintarResultado(e) {
       ${e.revisado ? "" : `
       <button type="button" onclick="revisar('${e.id}', true)">Confirmar hallazgo</button>
       <button type="button" class="secundario" onclick="revisar('${e.id}', false)">Descartar hallazgo</button>`}
+      <button type="button" class="peligro" onclick="borrar('${e.id}', '${escapar(e.paciente_ref)}')">Borrar estudio</button>
     </div>`;
 }
 
@@ -104,7 +105,13 @@ async function cargarKpis() {
   $("kpi-normal").textContent = s.por_prioridad.NORMAL;
   $("kpi-pendientes").textContent = s.pendientes;
   $("kpi-tiempo").textContent = s.tiempo_medio_ms ?? "–";
+  $("kpi-p95").textContent = s.tiempo_p95_ms ?? "–";
   $("kpi-concordancia").textContent = s.concordancia_medico_modelo == null ? "–" : porcentaje(s.concordancia_medico_modelo);
+  const alerta = $("alerta-concordancia");
+  alerta.hidden = !s.alerta_concordancia;
+  alerta.textContent = s.alerta_concordancia
+    ? `⚠️ La concordancia médico-modelo (${porcentaje(s.concordancia_medico_modelo)}) está por debajo del mínimo del ${porcentaje(s.concordancia_minima)}. Conviene revisar el modelo.`
+    : "";
 }
 
 async function refrescar() {
@@ -134,6 +141,19 @@ async function revisar(id, confirmado) {
     });
     mostrarMensaje("");
     await Promise.all([refrescar(), verEstudio(id)]);
+  } catch (e) {
+    mostrarMensaje(e.message);
+  }
+}
+
+async function borrar(id, ref) {
+  if (!confirm(`¿Borrar el estudio ${ref}? Se eliminan sus datos y sus imágenes. No se puede deshacer.`)) return;
+  try {
+    await api(`/api/estudios/${id}`, { method: "DELETE" });
+    $("resultado").className = "vacio";
+    $("resultado").textContent = "Estudio borrado.";
+    mostrarMensaje("");
+    await refrescar();
   } catch (e) {
     mostrarMensaje(e.message);
   }
